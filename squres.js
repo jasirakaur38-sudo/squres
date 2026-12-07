@@ -3,6 +3,7 @@ let squareArea = document.querySelector("#squarearea");
 let squareCount = parseInt(Math.random()*21)+30; //30-50
 
 let topZIndex = 0;
+let topSquare = null;
 
 // Add Square button
 document.querySelector('#add').onclick = addSquare;
@@ -15,7 +16,7 @@ function addSquare(){
     square.className = "square";
 
     // Random size between 45 and 55
-    let size = parseInt(Math.random()*11)+45;
+    let size = Math.floor(Math.random() * 11) + 45;
 
     square.style.width = size + "px";
     square.style.height = size + "px";
@@ -28,12 +29,14 @@ function addSquare(){
     // Square click behavior
     square.onclick = function(){
 
-        if(this.style.zIndex == topZIndex){
+        if(topSquare == this){
             this.remove();
+            topSquare = null;
         }
         else{
             topZIndex++;
             this.style.zIndex = topZIndex;
+            topSquare = this;
         }
 
     };
